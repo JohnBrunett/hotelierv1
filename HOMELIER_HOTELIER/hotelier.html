@@ -1,0 +1,900 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hotelier by Homelier · Selección de housekeeping para hoteles boutique y 4–5 estrellas</title>
+  <meta name="description" content="Selección de personal de housekeeping para hoteles boutique y de 4–5 estrellas. 7.500+ perfiles. Shortlist en 7 días. Garantía de 60 días." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ─── Variables ─────────────────────────────────────────────────────── */
+    :root {
+      --copper:    #C4956A;
+      --copper-lt: #D9B99A;
+      --copper-dk: #A37848;
+      --sand:      #FAF8F5;
+      --sand-md:   #EDE0D5;
+      --sand-dk:   #D9C9B8;
+      --ink:       #2C2420;
+      --ink-md:    #5C4A3E;
+      --ink-lt:    #8C7A6E;
+      --white:     #FFFFFF;
+      --font-serif:'Cormorant Garamond', Georgia, serif;
+      --font-sans: 'Inter', system-ui, sans-serif;
+      --radius:    4px;
+      --max-w:     1100px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--font-sans);
+      background: var(--sand);
+      color: var(--ink);
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+    img { display: block; max-width: 100%; height: auto; object-fit: cover; }
+    a { color: inherit; text-decoration: none; }
+
+    .container {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 clamp(20px, 5vw, 64px);
+    }
+
+    /* ─── Typography ────────────────────────────────────────────────────── */
+    h1,h2,h3,h4 { font-family: var(--font-serif); font-weight: 500; line-height: 1.2; color: var(--ink); }
+    .label {
+      font-size: 11px; font-weight: 600; letter-spacing: .18em;
+      text-transform: uppercase; color: var(--copper);
+    }
+
+    /* ─── Buttons ───────────────────────────────────────────────────────── */
+    .btn-primary {
+      display: inline-block; background: var(--copper); color: var(--white);
+      padding: 15px 34px; border-radius: var(--radius); font-weight: 600;
+      font-size: 14px; letter-spacing: .04em; transition: background .2s, transform .15s;
+    }
+    .btn-primary:hover { background: var(--copper-dk); transform: translateY(-1px); }
+    .btn-ghost {
+      display: inline-block; border: 1.5px solid var(--copper); color: var(--copper);
+      padding: 14px 32px; border-radius: var(--radius); font-weight: 500;
+      font-size: 14px; letter-spacing: .04em; transition: all .2s;
+    }
+    .btn-ghost:hover { background: var(--copper); color: var(--white); transform: translateY(-1px); }
+
+    /* ─── NAV ───────────────────────────────────────────────────────────── */
+    .nav {
+      position: sticky; top: 0; z-index: 100;
+      background: rgba(250,248,245,.96);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--sand-md);
+    }
+    .nav-inner {
+      display: flex; align-items: center; justify-content: space-between;
+      height: 64px;
+    }
+    .nav-brand { display: flex; flex-direction: column; line-height: 1; }
+    .nav-brand .name { font-family: var(--font-serif); font-size: 20px; font-weight: 600; color: var(--copper); }
+    .nav-brand .by   { font-size: 10px; letter-spacing: .14em; text-transform: uppercase; color: var(--ink-lt); margin-top: 1px; }
+    .nav-links { display: flex; gap: 24px; list-style: none; align-items: center; }
+    .nav-links a { font-size: 13px; font-weight: 500; color: var(--ink-md); transition: color .2s; }
+    .nav-links a:hover { color: var(--copper); }
+    .nav-cta {
+      background: var(--copper); color: var(--white) !important;
+      padding: 9px 20px; border-radius: var(--radius);
+      font-weight: 600 !important; font-size: 13px !important;
+      transition: background .2s !important;
+    }
+    .nav-cta:hover { background: var(--copper-dk) !important; }
+    .nav-menu-btn {
+      display: none; background: none; border: none; cursor: pointer;
+      flex-direction: column; gap: 5px; padding: 4px;
+    }
+    .nav-menu-btn span {
+      display: block; width: 22px; height: 2px; background: var(--ink);
+      transition: all .25s;
+    }
+    .mobile-nav {
+      display: none; flex-direction: column; gap: 0;
+      background: var(--white); border-bottom: 1px solid var(--sand-md);
+    }
+    .mobile-nav.open { display: flex; }
+    .mobile-nav a {
+      padding: 14px clamp(20px, 5vw, 64px); font-size: 15px; font-weight: 500;
+      color: var(--ink-md); border-bottom: 1px solid var(--sand-md);
+    }
+    .mobile-nav a:last-child { color: var(--copper); font-weight: 600; }
+
+    @media (max-width: 720px) {
+      .nav-links { display: none; }
+      .nav-menu-btn { display: flex; }
+    }
+
+    /* ─── HERO ──────────────────────────────────────────────────────────── */
+    .hero {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      min-height: 90vh;
+      background: var(--white);
+    }
+    .hero-content {
+      display: flex; flex-direction: column; justify-content: center;
+      padding: clamp(48px, 8vw, 100px) clamp(24px, 5vw, 72px);
+    }
+    .hero-eyebrow {
+      display: inline-flex; align-items: center; gap: 10px;
+      font-size: 11px; font-weight: 600; letter-spacing: .18em;
+      text-transform: uppercase; color: var(--copper); margin-bottom: 28px;
+    }
+    .hero-eyebrow span { width: 28px; height: 1px; background: var(--copper); }
+    .hero-wordmark {
+      font-family: var(--font-serif); font-size: clamp(52px, 8vw, 96px);
+      font-weight: 500; color: var(--copper); line-height: 1; margin-bottom: 6px;
+    }
+    .hero-by {
+      font-size: 12px; letter-spacing: .22em; text-transform: uppercase;
+      color: var(--ink-lt); margin-bottom: 32px;
+    }
+    .hero-headline {
+      font-family: var(--font-serif); font-size: clamp(22px, 3.5vw, 36px);
+      font-weight: 400; font-style: italic; color: var(--ink);
+      margin-bottom: 18px; max-width: 480px;
+    }
+    .hero-sub {
+      font-size: 15px; color: var(--ink-md); font-weight: 300; line-height: 1.85;
+      max-width: 440px; margin-bottom: 40px;
+    }
+    .hero-actions { display: flex; gap: 14px; flex-wrap: wrap; }
+    .hero-image {
+      position: relative; overflow: hidden;
+    }
+    .hero-image img {
+      width: 100%; height: 100%; object-fit: cover;
+      object-position: center;
+    }
+    .hero-image::after {
+      content: ''; position: absolute; inset: 0;
+      background: linear-gradient(to right, rgba(255,255,255,.08), transparent);
+    }
+
+    @media (max-width: 800px) {
+      .hero { grid-template-columns: 1fr; min-height: auto; }
+      .hero-image { height: 300px; }
+      .hero-content { padding: 48px clamp(20px, 5vw, 40px); }
+    }
+
+    /* ─── STATS ─────────────────────────────────────────────────────────── */
+    .stats { background: var(--copper); padding: 48px clamp(20px, 5vw, 64px); }
+    .stats-grid {
+      max-width: var(--max-w); margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0;
+    }
+    .stat-item {
+      text-align: center;
+      padding: 16px 8px;
+      border-right: 1px solid rgba(255,255,255,.2);
+    }
+    .stat-item:last-child { border-right: none; }
+    .stat-num {
+      font-family: var(--font-serif); font-size: clamp(36px, 5vw, 56px);
+      font-weight: 500; color: var(--white); line-height: 1; margin-bottom: 8px;
+    }
+    .stat-label {
+      font-size: 12px; color: rgba(255,255,255,.82); letter-spacing: .04em;
+      line-height: 1.5; font-weight: 300;
+    }
+
+    @media (max-width: 600px) {
+      .stats-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+      .stat-item {
+        border-right: none;
+        border-bottom: 1px solid rgba(255,255,255,.15);
+        padding: 24px 8px;
+      }
+      .stat-item:nth-child(odd) {
+        border-right: 1px solid rgba(255,255,255,.2);
+      }
+      .stat-item:nth-last-child(-n+2) {
+        border-bottom: none;
+      }
+    }
+
+    /* ─── SECTION base ──────────────────────────────────────────────────── */
+    .section { padding: clamp(64px, 9vw, 112px) 0; }
+    .section-header { margin-bottom: 52px; }
+    .section-header.centered { text-align: center; max-width: 600px; margin-left: auto; margin-right: auto; }
+    .section-title { font-size: clamp(28px, 4vw, 44px); margin: 12px 0 16px; }
+    .section-body { font-size: 15.5px; color: var(--ink-md); line-height: 1.85; font-weight: 300; }
+
+    /* ─── WHY — split layout ────────────────────────────────────────────── */
+    .why { background: var(--sand); }
+    .why-split {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center;
+    }
+    .why-image { border-radius: var(--radius); overflow: hidden; height: 480px; }
+    .why-image img { width: 100%; height: 100%; object-fit: cover; }
+    .why-cards { display: flex; flex-direction: column; gap: 24px; }
+    .why-card {
+      background: var(--white); border: 1px solid var(--sand-md);
+      border-radius: var(--radius); padding: 24px 28px;
+      display: flex; gap: 18px; align-items: flex-start;
+      transition: box-shadow .2s;
+    }
+    .why-card:hover { box-shadow: 0 6px 24px rgba(196,149,106,.1); }
+    .why-card-icon {
+      font-size: 20px; color: var(--copper); min-width: 28px;
+      margin-top: 2px; line-height: 1;
+    }
+    .why-card h3 { font-size: 17px; margin-bottom: 6px; }
+    .why-card p  { font-size: 13.5px; color: var(--ink-md); font-weight: 300; line-height: 1.75; }
+
+    @media (max-width: 800px) {
+      .why-split { grid-template-columns: 1fr; gap: 36px; }
+      .why-image { height: 260px; }
+    }
+
+    /* ─── PROCESS ───────────────────────────────────────────────────────── */
+    .process { background: var(--white); }
+    .process-inner {
+      display: grid; grid-template-columns: 1fr 420px; gap: 72px; align-items: start;
+    }
+    .process-steps { display: flex; flex-direction: column; gap: 0; position: relative; }
+    .process-steps::before {
+      content: ''; position: absolute; left: 27px; top: 0; bottom: 0;
+      width: 1px; background: var(--sand-dk);
+    }
+    .step { display: flex; gap: 24px; padding: 24px 0; position: relative; }
+    .step-dot {
+      width: 54px; height: 54px; min-width: 54px; border-radius: 50%;
+      background: var(--white); border: 2px solid var(--copper);
+      display: flex; align-items: center; justify-content: center;
+      font-family: var(--font-serif); font-size: 13px; font-weight: 600;
+      color: var(--copper); position: relative; z-index: 1;
+    }
+    .step-day { font-size: 10px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--copper); margin-bottom: 4px; }
+    .step-title { font-size: 17px; margin-bottom: 6px; }
+    .step-desc  { font-size: 13.5px; color: var(--ink-md); font-weight: 300; line-height: 1.75; }
+    .process-image { border-radius: var(--radius); overflow: hidden; position: sticky; top: 88px; }
+    .process-image img { width: 100%; height: 560px; object-fit: cover; }
+
+    .no-list-box {
+      background: var(--sand); border-left: 3px solid var(--copper);
+      border-radius: 0 var(--radius) var(--radius) 0; padding: 24px 28px; margin-top: 36px;
+    }
+    .no-list-box h4 {
+      font-size: 11px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase;
+      color: var(--copper); margin-bottom: 14px;
+    }
+    .no-list-box ul { list-style: none; display: flex; flex-direction: column; gap: 7px; }
+    .no-list-box li { font-size: 13.5px; color: var(--ink-md); padding-left: 18px; position: relative; font-weight: 300; }
+    .no-list-box li::before { content: '–'; position: absolute; left: 0; color: var(--copper); }
+
+    @media (max-width: 900px) {
+      .process-inner { grid-template-columns: 1fr; gap: 40px; }
+      .process-image { position: static; }
+      .process-image img { height: 280px; }
+    }
+
+    /* ─── IMAGE ROW (decorative band) ───────────────────────────────────── */
+    .img-band {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px;
+      height: 260px;
+    }
+    .img-band img { width: 100%; height: 100%; object-fit: cover; }
+    @media (max-width: 600px) {
+      .img-band { grid-template-columns: 1fr 1fr; height: 200px; }
+      .img-band img:last-child { display: none; }
+    }
+
+    /* ─── PERFILES ──────────────────────────────────────────────────────── */
+    .profiles { background: var(--sand); }
+    .profiles-table { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 14px; }
+    .profiles-table thead th {
+      text-align: left; padding: 12px 20px;
+      font-size: 10px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase;
+      color: var(--copper); border-bottom: 2px solid var(--copper); background: var(--white);
+    }
+    .profiles-table tbody tr { background: var(--white); transition: background .15s; }
+    .profiles-table tbody tr:nth-child(even) { background: var(--sand); }
+    .profiles-table tbody tr:hover { background: rgba(196,149,106,.06); }
+    .profiles-table tbody td {
+      padding: 14px 20px; border-bottom: 1px solid var(--sand-md);
+      color: var(--ink-md); line-height: 1.6; font-weight: 300;
+    }
+    .profiles-table tbody td:first-child {
+      font-weight: 600; color: var(--ink); font-family: var(--font-serif); font-size: 16px; white-space: nowrap;
+    }
+    @media (max-width: 640px) {
+      .profiles-table { font-size: 13px; }
+      .profiles-table tbody td:first-child { white-space: normal; }
+    }
+
+    /* ─── GARANTÍAS ─────────────────────────────────────────────────────── */
+    .guarantees { background: var(--white); }
+    .guarantees-inner {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: start;
+    }
+    .guarantee-list { display: flex; flex-direction: column; gap: 20px; }
+    .g-row {
+      display: flex; gap: 20px; padding: 22px 24px;
+      border: 1px solid var(--sand-md); border-radius: var(--radius);
+      background: var(--sand);
+    }
+    .g-days {
+      font-family: var(--font-serif); font-size: 36px; color: var(--copper);
+      font-weight: 500; min-width: 64px; line-height: 1; padding-top: 2px;
+    }
+    .g-row h4 { font-size: 15px; margin-bottom: 4px; }
+    .g-row p  { font-size: 13px; color: var(--ink-md); font-weight: 300; line-height: 1.65; }
+    .commitment-box {
+      background: var(--copper); border-radius: var(--radius);
+      padding: 36px 40px; color: var(--white); position: sticky; top: 88px;
+    }
+    .commitment-box h3 { font-size: 26px; color: var(--white); margin-bottom: 14px; }
+    .commitment-box .big-pct {
+      font-family: var(--font-serif); font-size: 72px; line-height: 1;
+      color: rgba(255,255,255,.9); margin-bottom: 12px;
+    }
+    .commitment-box p { font-size: 15px; color: rgba(255,255,255,.85); line-height: 1.85; font-weight: 300; margin-bottom: 20px; }
+    .commitment-list { list-style: none; display: flex; flex-direction: column; gap: 9px; }
+    .commitment-list li {
+      font-size: 13.5px; color: rgba(255,255,255,.88); padding-left: 18px;
+      position: relative; font-weight: 300;
+    }
+    .commitment-list li::before { content: '✦'; position: absolute; left: 0; font-size: 9px; top: 4px; color: rgba(255,255,255,.55); }
+
+    @media (max-width: 860px) {
+      .guarantees-inner { grid-template-columns: 1fr; gap: 36px; }
+      .commitment-box { position: static; }
+    }
+
+    /* ─── TESTIMONIALS ──────────────────────────────────────────────────── */
+    .testimonials { background: var(--sand); }
+    .testimonials-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+    .testimonial {
+      background: var(--white); border-radius: var(--radius); padding: 32px; position: relative;
+    }
+    .testimonial::before {
+      content: '\201C'; position: absolute; top: 12px; left: 22px;
+      font-family: var(--font-serif); font-size: 72px; color: var(--sand-dk); line-height: 1;
+    }
+    .testimonial-text {
+      font-family: var(--font-serif); font-size: 16.5px; font-style: italic;
+      color: var(--ink); line-height: 1.7; margin-bottom: 20px; padding-top: 28px;
+      position: relative; z-index: 1;
+    }
+    .testimonial-author { font-size: 11px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--copper); }
+    .testimonial-note   { font-size: 11.5px; color: var(--ink-lt); margin-top: 3px; }
+
+    @media (max-width: 760px) {
+      .testimonials-grid { grid-template-columns: 1fr; }
+    }
+
+    /* ─── FAQ ───────────────────────────────────────────────────────────── */
+    .faq { background: var(--white); }
+    .faq-list { max-width: 720px; margin: 0 auto; }
+    .faq-item { border-bottom: 1px solid var(--sand-md); }
+    .faq-item:first-child { border-top: 1px solid var(--sand-md); }
+    .faq-q {
+      width: 100%; background: none; border: none; text-align: left;
+      padding: 20px 0; display: flex; justify-content: space-between; align-items: center;
+      gap: 16px; cursor: pointer; font-family: var(--font-serif); font-size: 18px;
+      font-weight: 500; color: var(--ink); transition: color .2s;
+    }
+    .faq-q:hover { color: var(--copper); }
+    .faq-chevron { color: var(--copper); font-size: 16px; transition: transform .25s; flex-shrink: 0; }
+    .faq-a { max-height: 0; overflow: hidden; transition: max-height .35s ease; }
+    .faq-a-inner { padding-bottom: 20px; font-size: 14.5px; color: var(--ink-md); line-height: 1.85; font-weight: 300; }
+    .faq-item.open .faq-chevron { transform: rotate(180deg); }
+    .faq-item.open .faq-a { max-height: 400px; }
+
+    /* ─── CTA FINAL ─────────────────────────────────────────────────────── */
+    .cta-section { background: var(--ink); }
+    .cta-inner {
+      display: grid; grid-template-columns: 1fr 420px; gap: 0;
+      min-height: 520px;
+    }
+    .cta-content {
+      padding: clamp(48px, 8vw, 96px) clamp(24px, 5vw, 72px);
+      display: flex; flex-direction: column; justify-content: center;
+    }
+    .cta-content .label { color: rgba(255,255,255,.45); margin-bottom: 16px; }
+    .cta-content h2 {
+      font-size: clamp(26px, 4vw, 46px); color: var(--white);
+      max-width: 500px; margin-bottom: 16px;
+    }
+    .cta-content p {
+      font-size: 15px; color: rgba(255,255,255,.65);
+      max-width: 420px; line-height: 1.85; font-weight: 300; margin-bottom: 36px;
+    }
+    .cta-contact-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 40px;
+    }
+    .cta-contact-item { display: flex; flex-direction: column; gap: 3px; }
+    .cta-contact-item .lbl { font-size: 10px; letter-spacing: .16em; text-transform: uppercase; color: rgba(255,255,255,.35); }
+    .cta-contact-item .val { font-size: 14px; color: var(--copper-lt); }
+    .cta-image { overflow: hidden; }
+    .cta-image img { width: 100%; height: 100%; object-fit: cover; }
+
+    @media (max-width: 800px) {
+      .cta-inner { grid-template-columns: 1fr; }
+      .cta-image { height: 280px; }
+      .cta-content { padding: 48px clamp(20px, 5vw, 40px); }
+      .cta-contact-grid { grid-template-columns: 1fr; }
+    }
+
+    /* ─── FOOTER ────────────────────────────────────────────────────────── */
+    .footer {
+      background: var(--white); border-top: 1px solid var(--sand-md);
+      padding: 28px clamp(20px, 5vw, 64px);
+    }
+    .footer-inner {
+      max-width: var(--max-w); margin: 0 auto;
+      display: flex; justify-content: space-between; align-items: center;
+      flex-wrap: wrap; gap: 14px;
+    }
+    .footer-brand { font-family: var(--font-serif); font-size: 18px; color: var(--copper); }
+    .footer-links { display: flex; gap: 20px; list-style: none; font-size: 12.5px; color: var(--ink-lt); }
+    .footer-links a:hover { color: var(--copper); }
+    .footer-legal { font-size: 11.5px; color: var(--ink-lt); }
+  </style>
+</head>
+<body>
+
+  <!-- ═══ NAV ═══════════════════════════════════════════════════════════ -->
+  <nav class="nav">
+    <div class="container">
+      <div class="nav-inner">
+        <a href="https://www.homelier.es" class="nav-brand">
+          <span class="name">Hotelier</span>
+          <span class="by">by Homelier</span>
+        </a>
+        <ul class="nav-links">
+          <li><a href="#proceso">Cómo funciona</a></li>
+          <li><a href="#perfiles">Perfiles</a></li>
+          <li><a href="#garantias">Garantías</a></li>
+          <li><a href="#contacto" class="nav-cta">Reservar llamada</a></li>
+        </ul>
+        <button class="nav-menu-btn" id="menuBtn" aria-label="Menú">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+    <div class="mobile-nav" id="mobileNav">
+      <a href="#proceso" onclick="closeMobileNav()">Cómo funciona</a>
+      <a href="#perfiles" onclick="closeMobileNav()">Perfiles</a>
+      <a href="#garantias" onclick="closeMobileNav()">Garantías</a>
+      <a href="#contacto" onclick="closeMobileNav()">Reservar llamada →</a>
+    </div>
+  </nav>
+
+  <!-- ═══ HERO ═══════════════════════════════════════════════════════════ -->
+  <section class="hero">
+    <div class="hero-content">
+      <div class="hero-eyebrow">
+        <span></span>Hoteles boutique y 4–5 estrellas<span></span>
+      </div>
+      <div class="hero-wordmark">Hotelier</div>
+      <div class="hero-by">by Homelier</div>
+      <h1 class="hero-headline">El cuidado de los detalles,<br>ahora en tu hotel.</h1>
+      <p class="hero-sub">
+        Seleccionamos personal de housekeeping con el estándar de una residencia particular de lujo.
+        Shortlist en 7 días. 60 días de garantía. Tu equipo, tu cultura, tu marca.
+      </p>
+      <div class="hero-actions">
+        <a href="#contacto" class="btn-primary">Reservar llamada gratuita</a>
+        <a href="#proceso" class="btn-ghost">Ver cómo funciona</a>
+      </div>
+    </div>
+    <div class="hero-image">
+      <img
+        src="imagenes hotelier/Hotel_bedroom_with_king_bed_202604301220.jpeg"
+        alt="Habitación de hotel boutique con housekeeping de alto nivel"
+        loading="eager"
+      />
+    </div>
+  </section>
+
+  <!-- ═══ STATS ═══════════════════════════════════════════════════════════ -->
+  <div class="stats">
+    <div class="stats-grid">
+      <div class="stat-item">
+        <div class="stat-num">7.500+</div>
+        <div class="stat-label">Perfiles en nuestra<br>base de datos</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">7</div>
+        <div class="stat-label">días hasta<br>shortlist de finalistas</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">60</div>
+        <div class="stat-label">días de garantía con<br>sustitución gratuita</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">100%</div>
+        <div class="stat-label">crecimiento por<br>recomendación</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ WHY ════════════════════════════════════════════════════════════ -->
+  <section class="section why">
+    <div class="container">
+      <div class="why-split">
+        <div class="why-image">
+          <img
+            src="imagenes hotelier/Female_housekeeper_holding_towel…_202604301220.jpeg"
+            alt="Profesional de housekeeping con estándares de alto nivel"
+            loading="lazy"
+          />
+        </div>
+        <div>
+          <div class="section-header">
+            <div class="label">Por qué Hotelier</div>
+            <h2 class="section-title">El área de housekeeping no es un coste.<br>Es parte del producto.</h2>
+            <p class="section-body">Llevamos años seleccionando personal de servicio para residencias particulares de lujo en toda España. Ese mismo estándar es el que aplicamos ahora a hoteles boutique y de 4–5 estrellas.</p>
+          </div>
+          <div class="why-cards">
+            <div class="why-card">
+              <div class="why-card-icon">✦</div>
+              <div>
+                <h3>Estándares de lujo, trasladados al hotel</h3>
+                <p>Nuestros perfiles se filtran con los mismos criterios que una residencia particular de alto nivel. En un hotel, eso marca la diferencia entre una habitación limpia y una habitación impecable.</p>
+              </div>
+            </div>
+            <div class="why-card">
+              <div class="why-card-icon">⬡</div>
+              <div>
+                <h3>Tecnología propia: homelier.app</h3>
+                <p>7.500+ perfiles gestionados en tiempo real. Fichas unificadas, propuestas instantáneas. La gobernanta puede revisar candidatos desde el móvil en menos de 5 minutos.</p>
+              </div>
+            </div>
+            <div class="why-card">
+              <div class="why-card-icon">◈</div>
+              <div>
+                <h3>No somos una ETT ni outsourcing</h3>
+                <p>La persona se incorpora directamente a tu plantilla, bajo tu convenio, como parte de tu equipo y tu marca. Selección directa, sin intermediarios.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ PROCESS ════════════════════════════════════════════════════════ -->
+  <section class="section process" id="proceso">
+    <div class="container">
+      <div class="section-header">
+        <div class="label">Nuestro proceso</div>
+        <h2 class="section-title">Del briefing a la incorporación<br>en menos de 15 días.</h2>
+        <p class="section-body">Tu gobernanta solo interviene en dos momentos: el briefing inicial y la entrevista con los 3–5 finalistas validados.</p>
+      </div>
+      <div class="process-inner">
+        <div>
+          <div class="process-steps">
+            <div class="step">
+              <div class="step-dot">0</div>
+              <div class="step-content">
+                <div class="step-day">Día 0</div>
+                <h3 class="step-title">Briefing</h3>
+                <p class="step-desc">Videollamada de 30 min con la gobernanta y/o RRHH. Definimos perfil, idiomas, ratios, turnos, salario y urgencia.</p>
+              </div>
+            </div>
+            <div class="step">
+              <div class="step-dot">1–5</div>
+              <div class="step-content">
+                <div class="step-day">Días 1–5</div>
+                <h3 class="step-title">Búsqueda y filtrado</h3>
+                <p class="step-desc">Cruzamos el briefing con nuestros 7.500+ perfiles. Entrevistas iniciales, validación de referencias e idiomas, comprobación de disponibilidad.</p>
+              </div>
+            </div>
+            <div class="step">
+              <div class="step-dot">7</div>
+              <div class="step-content">
+                <div class="step-day">Día 7</div>
+                <h3 class="step-title">Shortlist de finalistas</h3>
+                <p class="step-desc">3–5 finalistas con ficha completa: foto, CV, referencias verificadas, vídeo de presentación y test de idioma si aplica.</p>
+              </div>
+            </div>
+            <div class="step">
+              <div class="step-dot">8–14</div>
+              <div class="step-content">
+                <div class="step-day">Días 8–14</div>
+                <h3 class="step-title">Entrevistas finales</h3>
+                <p class="step-desc">La gobernanta entrevista a los finalistas. Coordinamos agendas y asistimos si lo preferís.</p>
+              </div>
+            </div>
+            <div class="step">
+              <div class="step-dot">15+</div>
+              <div class="step-content">
+                <div class="step-day">Día 15 en adelante</div>
+                <h3 class="step-title">Incorporación</h3>
+                <p class="step-desc">La persona llega al hotel con acceso a formación Homelier de servicio de alto nivel. Lista para trabajar desde el primer día.</p>
+              </div>
+            </div>
+            <div class="step">
+              <div class="step-dot">60</div>
+              <div class="step-content">
+                <div class="step-day">Día 60</div>
+                <h3 class="step-title">Garantía activa</h3>
+                <p class="step-desc">Si la candidata no funciona, presentamos otra sin coste adicional. Seguimiento semanal con la gobernanta.</p>
+              </div>
+            </div>
+          </div>
+          <div class="no-list-box">
+            <h4>Lo que tu equipo NO tiene que hacer</h4>
+            <ul>
+              <li>Publicar ofertas en portales de empleo</li>
+              <li>Hacer cribas masivas de currículums</li>
+              <li>Verificar referencias y documentación</li>
+              <li>Comprobar idiomas</li>
+              <li>Hacer las primeras entrevistas de filtrado</li>
+              <li>Buscar sustituta en los primeros 60 días</li>
+            </ul>
+          </div>
+        </div>
+        <div class="process-image">
+          <img
+            src="imagenes hotelier/Housekeeper_placing_amenity_on_p…_202604301220.jpeg"
+            alt="Profesional de housekeeping preparando una habitación de hotel"
+            loading="lazy"
+          />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ IMAGE BAND ══════════════════════════════════════════════════════ -->
+  <div class="img-band">
+    <img src="imagenes hotelier/Fluffy_white_towels_on_marble_202604301220.jpeg" alt="Toallas de hotel de alta calidad" loading="lazy" />
+    <img src="imagenes hotelier/Folded_bed_linens_with_silk_202604301220.jpeg" alt="Ropa de cama doblada con precisión" loading="lazy" />
+    <img src="imagenes hotelier/Rose_gold_luggage_cart_on_202604301220.jpeg" alt="Servicio hotelero de alto nivel" loading="lazy" />
+  </div>
+
+  <!-- ═══ PERFILES ════════════════════════════════════════════════════════ -->
+  <section class="section profiles" id="perfiles">
+    <div class="container">
+      <div class="section-header">
+        <div class="label">Perfiles que seleccionamos</div>
+        <h2 class="section-title">Cubrimos toda la cadena<br>del área de housekeeping.</h2>
+        <p class="section-body">Desde personal operativo hasta dirección. Cada perfil tiene su propio briefing, sus propios filtros y su propio proceso.</p>
+      </div>
+      <div style="overflow-x:auto; border-radius: var(--radius); overflow: hidden; border: 1px solid var(--sand-md);">
+        <table class="profiles-table">
+          <thead>
+            <tr>
+              <th>Perfil</th>
+              <th>Qué incluye nuestra selección</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Camarera de pisos</td>
+              <td>Experiencia en hoteles o residencias de alto nivel · idiomas · ratios · referencias verificadas · test práctico opcional</td>
+            </tr>
+            <tr>
+              <td>Valet / Mozo de habitaciones</td>
+              <td>Capacidad física · disponibilidad horaria · experiencia previa en logística · referencias verificadas</td>
+            </tr>
+            <tr>
+              <td>Personal de lencería y lavandería</td>
+              <td>Gestión de ropa de cama y baño · conocimiento de tejidos y procesos · meticulosidad documentada</td>
+            </tr>
+            <tr>
+              <td>Supervisor/a de housekeeping</td>
+              <td>Experiencia como camarera senior · liderazgo · idiomas · criterios de calidad</td>
+            </tr>
+            <tr>
+              <td>Subgobernanta</td>
+              <td>Hoteles 4–5★ · gestión de equipos · idiomas · conocimiento de PMS · referencias previas</td>
+            </tr>
+            <tr>
+              <td>Gobernanta general</td>
+              <td>Gestión presupuestaria · liderazgo · idiomas · contactos en el sector</td>
+            </tr>
+            <tr>
+              <td>Director/a Rooms Division</td>
+              <td>Executive search · referencias en cadenas comparables · negociación confidencial</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ GARANTÍAS ═══════════════════════════════════════════════════════ -->
+  <section class="section guarantees" id="garantias">
+    <div class="container">
+      <div class="section-header">
+        <div class="label">Nuestras garantías</div>
+        <h2 class="section-title">Una selección que no termina<br>el día que se firma el contrato.</h2>
+      </div>
+      <div class="guarantees-inner">
+        <div class="guarantee-list">
+          <div class="g-row">
+            <div class="g-days">60</div>
+            <div>
+              <h4>Baja voluntaria</h4>
+              <p>Sustitución sin coste en los primeros 60 días. Inicio inmediato del nuevo proceso.</p>
+            </div>
+          </div>
+          <div class="g-row">
+            <div class="g-days">30</div>
+            <div>
+              <h4>Inadecuación al hotel</h4>
+              <p>Sustitución sin coste. Revisamos el briefing inicial para afinar el siguiente proceso.</p>
+            </div>
+          </div>
+          <div class="g-row">
+            <div class="g-days">30</div>
+            <div>
+              <h4>Despido objetivo</h4>
+              <p>Sustitución con descuento del 50% en el siguiente proceso.</p>
+            </div>
+          </div>
+          <div class="g-row">
+            <div class="g-days">90</div>
+            <div>
+              <h4>Baja médica prolongada</h4>
+              <p>Candidata sustituta disponible a precio reducido hasta la reincorporación.</p>
+            </div>
+          </div>
+        </div>
+        <div class="commitment-box">
+          <div class="big-pct">15%</div>
+          <h3>Buscamos hasta encontrar.</h3>
+          <p>Cobramos el 15% del salario bruto anual por anticipado. Ese anticipo cubre nuestra dedicación completa hasta encontrar el perfil que tu hotel necesita. Si no encaja, seguimos buscando sin coste adicional.</p>
+          <p>Queremos clientes contentos, no clientes de una sola vez.</p>
+          <ul class="commitment-list">
+            <li>NDA desde la primera reunión</li>
+            <li>Tu plantilla protegida 12 meses por contrato</li>
+            <li>Seguimiento semanas 2, 4 y 8 desde la incorporación</li>
+            <li>Cumplimiento RGPD en todo el proceso</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ TESTIMONIALS ════════════════════════════════════════════════════ -->
+  <section class="section testimonials">
+    <div class="container">
+      <div class="section-header centered">
+        <div class="label">Lo que dicen de nosotros</div>
+        <h2 class="section-title">El estándar más exigente que existe.</h2>
+        <p class="section-body">Trayectoria construida sobre residencias particulares de alto nivel. El mismo nivel que llevamos ahora a hoteles boutique y de 4–5 estrellas.</p>
+      </div>
+      <div class="testimonials-grid">
+        <div class="testimonial">
+          <p class="testimonial-text">Homelier me ha salvado la vida. Han encontrado a la persona perfecta y su nivel es espectacular. Hasta mis hijos lo han notado. Lo recomiendo cien por cien.</p>
+          <div class="testimonial-author">Marta Sánchez</div>
+          <div class="testimonial-note">Cliente Homelier</div>
+        </div>
+        <div class="testimonial">
+          <p class="testimonial-text">Nuestra empleada de toda la vida volvió a su país y Homelier se encargó de encontrar a la nueva persona, además en inglés. Nos hemos despreocupado completamente.</p>
+          <div class="testimonial-author">Ana Sanz</div>
+          <div class="testimonial-note">Cliente Homelier</div>
+        </div>
+        <div class="testimonial">
+          <p class="testimonial-text">No nos atrevíamos a dar el paso por la pereza de volver a enseñar a alguien. Gracias a Homelier dimos el paso. La diferencia es increíble. Es genial.</p>
+          <div class="testimonial-author">Andy Johnson</div>
+          <div class="testimonial-note">Cliente Homelier</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ FAQ ═════════════════════════════════════════════════════════════ -->
+  <section class="section faq" style="background:var(--sand);">
+    <div class="container">
+      <div class="section-header centered">
+        <div class="label">Preguntas frecuentes</div>
+        <h2 class="section-title">Respuestas directas.</h2>
+      </div>
+      <div class="faq-list">
+        <div class="faq-item open">
+          <button class="faq-q">¿Sois una ETT? <span class="faq-chevron">▾</span></button>
+          <div class="faq-a"><div class="faq-a-inner">No. Hacemos selección directa. La persona se contrata directamente en tu plantilla, bajo el convenio aplicable. Nosotros encontramos al candidato correcto y te lo entregamos listo para incorporarse.</div></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q">¿Y un servicio de outsourcing? <span class="faq-chevron">▾</span></button>
+          <div class="faq-a"><div class="faq-a-inner">Tampoco. No facturamos por habitación limpia, ni gestionamos turnos, ni cubrimos picos de temporada. La persona forma parte de tu equipo, tu cultura y tu marca.</div></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q">¿Cómo funciona el cobro? <span class="faq-chevron">▾</span></button>
+          <div class="faq-a"><div class="faq-a-inner">Cobramos el 15% del salario bruto anual por anticipado. Ese anticipo cubre nuestra dedicación completa hasta encontrar el perfil correcto. Si el candidato no encaja, seguimos buscando. Queremos clientes contentos, no clientes de una sola vez.</div></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q">¿Qué ocurre si la candidata se va a las dos semanas? <span class="faq-chevron">▾</span></button>
+          <div class="faq-a"><div class="faq-a-inner">Activamos la garantía: si está dentro de los primeros 60 días, presentamos otra candidata sin coste adicional y con prioridad sobre el resto de procesos abiertos.</div></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q">¿Los cursos son específicos para hoteles? <span class="faq-chevron">▾</span></button>
+          <div class="faq-a"><div class="faq-a-inner">Nuestros cursos nacieron para el servicio doméstico de alto nivel y son perfectamente aplicables al entorno hotelero boutique. No somos una academia de formación hotelera: somos expertos en selección. Lo que garantizamos es que la persona llega con una base sólida desde el primer día.</div></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q">¿Trabajáis en exclusiva? <span class="faq-chevron">▾</span></button>
+          <div class="faq-a"><div class="faq-a-inner">Lo recomendamos. Un único proveedor por vacante nos permite dedicar el máximo esfuerzo. Si preferís trabajar con varios proveedores en paralelo, aplicamos un recargo del 20% sobre la tarifa estándar.</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ CTA FINAL ═══════════════════════════════════════════════════════ -->
+  <section class="cta-section" id="contacto">
+    <div class="cta-inner">
+      <div class="cta-content container" style="max-width:none;">
+        <p class="label">El siguiente paso</p>
+        <h2>Una llamada de 30 minutos para entender vuestra realidad.</h2>
+        <p>Nos contáis vuestras prioridades, os enseñamos cómo trabajamos en casos similares y, si tiene sentido, lanzamos un primer proceso como piloto. Sin compromiso hasta que haya contratación efectiva.</p>
+        <a href="mailto:info@homelier.es?subject=Hotelier%20by%20Homelier%20%E2%80%94%20Solicitud%20de%20llamada" class="btn-primary">Reservar llamada gratuita</a>
+        <div class="cta-contact-grid">
+          <div class="cta-contact-item">
+            <span class="lbl">Email</span>
+            <a href="mailto:info@homelier.es" class="val">info@homelier.es</a>
+          </div>
+          <div class="cta-contact-item">
+            <span class="lbl">Teléfono</span>
+            <a href="tel:+34640982948" class="val">+34 640 982 948</a>
+          </div>
+          <div class="cta-contact-item">
+            <span class="lbl">Dirección</span>
+            <span class="val">Passeig de Gràcia 55 · Barcelona</span>
+          </div>
+          <div class="cta-contact-item">
+            <span class="lbl">Web</span>
+            <a href="https://www.homelier.es" class="val">homelier.es</a>
+          </div>
+        </div>
+      </div>
+      <div class="cta-image">
+        <img
+          src="imagenes hotelier/Female_housekeeper_holding_towel…_202604301220.jpeg"
+          alt="Profesional de housekeeping Homelier"
+          loading="lazy"
+        />
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ FOOTER ══════════════════════════════════════════════════════════ -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-brand">Hotelier <span style="font-size:13px;color:var(--ink-lt);font-family:var(--font-sans);font-weight:400;">by Homelier</span></div>
+      <ul class="footer-links">
+        <li><a href="https://www.homelier.es">homelier.es</a></li>
+        <li><a href="https://homelier.app">homelier.app</a></li>
+        <li><a href="mailto:info@homelier.es">Contacto</a></li>
+      </ul>
+      <p class="footer-legal">© 2025 Homelier · Passeig de Gràcia 55, Barcelona</p>
+    </div>
+  </footer>
+
+  <script>
+    // FAQ
+    document.querySelectorAll('.faq-q').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const item = btn.closest('.faq-item');
+        const isOpen = item.classList.contains('open');
+        document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+        if (!isOpen) item.classList.add('open');
+      });
+    });
+    // Mobile nav
+    const menuBtn = document.getElementById('menuBtn');
+    const mobileNav = document.getElementById('mobileNav');
+    menuBtn.addEventListener('click', () => mobileNav.classList.toggle('open'));
+    function closeMobileNav() { mobileNav.classList.remove('open'); }
+  </script>
+</body>
+</html>
